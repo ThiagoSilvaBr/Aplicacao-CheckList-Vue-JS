@@ -5,6 +5,19 @@
       Lista de Tarefas
     </h1>
 
+    <h2>
+      Progresso: {{ porcentagem }}%
+    </h2>
+
+    <div class="barra">
+
+      <div
+        class="progresso"
+        :style="{ width: porcentagem + '%' }"
+      ></div>
+
+    </div>
+
     <div
       v-for="tarefa in tarefas"
       :key="tarefa.id"
@@ -22,7 +35,7 @@
 </template>
 
 <script setup>
-import { ref } from 'vue'
+import { ref, computed } from 'vue'
 
 const tarefas = ref([
   {
@@ -56,6 +69,18 @@ const tarefas = ref([
   }
 ])
 
+const porcentagem = computed(() => {
+
+  const concluidas = tarefas.value.filter(
+    tarefa => tarefa.concluida
+  ).length
+
+  const total = tarefas.value.length
+
+  return Math.round((concluidas / total) * 100)
+
+})
+
 function concluirTarefa(tarefa){
 
   tarefa.concluida = true
@@ -70,6 +95,30 @@ function concluirTarefa(tarefa){
   margin: 40px auto;
   padding: 20px;
   font-family: Arial, sans-serif;
+}
+
+.barra{
+  width: 100%;
+  height: 25px;
+  background-color: #ddd;
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 20px;
+}
+
+.progresso{
+  height: 100%;
+  background-color: #4caf50;
+  transition: 0.3s;
+}
+
+h1{
+  text-align: center;
+}
+
+h2{
+  text-align: center;
+  margin-bottom: 15px;
 }
 
 button{
