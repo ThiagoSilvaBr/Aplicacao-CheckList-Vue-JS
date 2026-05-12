@@ -66,7 +66,7 @@ checklist-manutencao/
 ## 1. Clonar o repositório
 
 ```bash
-git clone https://github.com/ThiagoSilvaBr/Aplicacao-CheckList-Vue-JS
+git clone https://github.com/ThiagoSilvaBr/Aplicacao-CheckList-Vue-JS.git
 ```
 
 ---
